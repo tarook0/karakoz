@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/frame.gd" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/moth.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/stage.gd" id="2"]
+[node name="Theatre" type="Node2D"]
+script = ExtResource("1")
+process_mode = 3
+[node name="Stage" type="Node2D" parent="."]
+script = ExtResource("2")
+[node name="Player" parent="." instance=ExtResource("3")]
+process_mode = 1
+position = Vector2(130,540)
+[node name="Moth" parent="." instance=ExtResource("4")]
+process_mode = 1
+position = Vector2(2250,532)
+[node name="Light" type="Node2D" parent="."]
+[node name="HUD" type="CanvasLayer" parent="."]
+process_mode = 3
+[node name="Frame" type="Control" parent="HUD"]
+script = ExtResource("5")
+[node name="Status" type="Label" parent="HUD"]
+position = Vector2(90,36)
+theme_override_font_sizes/font_size = 21
+[node name="Guide" type="Label" parent="HUD"]
+position = Vector2(0,626)
+size = Vector2(1280,48)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 23
