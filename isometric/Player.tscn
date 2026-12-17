@@ -1,0 +1,66 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://isometric/aim.gd" id="aim"]
+[ext_resource type="Script" path="res://isometric/player.gd" id="player"]
+[ext_resource type="Script" path="res://isometric/puppet.gd" id="art"]
+[ext_resource type="Script" path="res://isometric/cutout.gd" id="cut"]
+[sub_resource type="SphereShape3D" id="reach"]
+radius = 0.81
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.28
+height = 1.35
+[sub_resource type="StandardMaterial3D" id="ink"]
+albedo_color = Color(0.24,0.08,0.08,1)
+shading_mode = 0
+[sub_resource type="CylinderMesh" id="marker"]
+material = SubResource("ink")
+top_radius = 0.32
+bottom_radius = 0.32
+height = 0.012
+[sub_resource type="StandardMaterial3D" id="shine"]
+shading_mode = 0
+albedo_color = Color(1,0.82,0.31,1)
+[sub_resource type="PrismMesh" id="wisp"]
+size = Vector3(0.23,0.22,0.23)
+material = SubResource("shine")
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("player")
+collision_layer = 2
+collision_mask = 9
+[node name="Shape" type="CollisionShape3D" parent="."]
+position = Vector3(0,0.675,0)
+shape = SubResource("shape")
+[node name="Visuals" type="Sprite3D" parent="."]
+script = ExtResource("cut")
+billboard = 1
+pixel_size = 0.0085
+offset = Vector2(0,112)
+alpha_cut = 1
+cast_shadow = 0
+[node name="Paper" type="SubViewport" parent="Visuals"]
+size = Vector2i(320,256)
+transparent_bg = true
+disable_3d = true
+render_target_update_mode = 4
+[node name="Drawing" type="Node2D" parent="Visuals/Paper"]
+position = Vector2(160,240)
+script = ExtResource("art")
+[node name="Marker" type="MeshInstance3D" parent="."]
+mesh = SubResource("marker")
+cast_shadow = 0
+[node name="AttackPivot" type="Node3D" parent="."]
+[node name="Area" type="Area3D" parent="AttackPivot"]
+position = Vector3(0,0.68,-0.87)
+collision_layer = 16
+collision_mask = 4
+monitoring = false
+monitorable = false
+[node name="Shape" type="CollisionShape3D" parent="AttackPivot/Area"]
+shape = SubResource("reach")
+[node name="Aim" type="Node3D" parent="AttackPivot"]
+script = ExtResource("aim")
+[node name="Wisp" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(0,1.84,0)
+rotation_degrees = Vector3(0,45,180)
+mesh = SubResource("wisp")
+cast_shadow = 0

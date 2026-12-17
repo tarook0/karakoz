@@ -1,0 +1,60 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://isometric/Lantern.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://isometric/HUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://isometric/ShadowMoth.tscn" id="moth"]
+[ext_resource type="PackedScene" path="res://isometric/ShadowGate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://isometric/Player.tscn" id="player"]
+[ext_resource type="Script" path="res://isometric/main.gd" id="main"]
+[ext_resource type="Script" path="res://isometric/courtyard.gd" id="yard"]
+[ext_resource type="PackedScene" path="res://isometric/Fountain.tscn" id="fountain"]
+[sub_resource type="StandardMaterial3D" id="fire"]
+shading_mode = 0
+albedo_color = Color(1,1,0.65,1)
+[sub_resource type="SphereMesh" id="spark"]
+material = SubResource("fire")
+radius = 0.21
+height = 0.68
+[sub_resource type="Environment" id="sky"]
+resource_local_to_scene = true
+background_mode = 1
+background_color = Color(0.14,0.066,0.095,1)
+ambient_light_source = 3
+ambient_light_color = Color(1,0.88,0.85,1)
+ambient_light_energy = 0.43
+[node name="Main" type="Node3D"]
+script = ExtResource("main")
+[node name="Environment" type="Node3D" parent="."]
+script = ExtResource("yard")
+[node name="Fountain" parent="Environment" instance=ExtResource("fountain")]
+position = Vector3(-2.5,0,0)
+[node name="ShadowGate" parent="Environment" instance=ExtResource("gate")]
+[node name="Lantern" parent="Environment" instance=ExtResource("lantern")]
+position = Vector3(-5,0.4,-2.03)
+[node name="Projection" type="Sprite3D" parent="Environment"]
+visible = false
+rotation_degrees = Vector3(0,90,0)
+position = Vector3(-6.79,1.54,-1.36)
+pixel_size = 0.0112
+alpha_cut = 1
+cast_shadow = 0
+[node name="Actors" type="Node3D" parent="."]
+[node name="Player" parent="Actors" instance=ExtResource("player")]
+position = Vector3(-5,0.01,1.5)
+[node name="ShadowMoth" parent="Actors" instance=ExtResource("moth")]
+[node name="Flame" type="OmniLight3D" parent="."]
+visible = false
+light_color = Color(1,0.55,0.12,1)
+light_energy = 3.0
+omni_range = 2.5
+[node name="Spark" type="MeshInstance3D" parent="Flame"]
+mesh = SubResource("spark")
+[node name="CameraRig" type="Node3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55,-26,0)
+light_energy = 0.47
+light_color = Color(1,0.89,0.72,1)
+shadow_enabled = true
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = SubResource("sky")
+[node name="HUD" parent="." instance=ExtResource("hud")]

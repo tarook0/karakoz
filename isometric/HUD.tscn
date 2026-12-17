@@ -1,0 +1,37 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://isometric/hud.gd" id="hud"]
+[ext_resource type="Script" path="res://isometric/theatre.gd" id="frame"]
+[sub_resource type="StyleBoxFlat" id="panel"]
+bg_color = Color(0.14,0.057,0.083,0.96)
+border_color = Color(0.89,0.62,0.26,1)
+border_width_top = 2
+border_width_bottom = 2
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("hud")
+[node name="Theatre" type="Control" parent="."]
+script = ExtResource("frame")
+[node name="Status" type="Label" parent="."]
+position = Vector2(29,17)
+theme_override_font_sizes/font_size = 18
+[node name="Keys" type="Label" parent="."]
+position = Vector2(933,17)
+text = "Esc   Pause           R   Restart"
+theme_override_font_sizes/font_size = 19
+[node name="Hint" type="Label" parent="."]
+position = Vector2(0,658)
+size = Vector2(1280,48)
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 21
+[node name="Message" type="Label" parent="."]
+visible = false
+theme_override_styles/normal = SubResource("panel")
+position = Vector2(380,280)
+size = Vector2(520,120)
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 30
+theme_override_colors/font_color = Color(1,0.86,0.54,1)
+theme_override_colors/font_shadow_color = Color(0,0,0,1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
